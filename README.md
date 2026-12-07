@@ -426,3 +426,8 @@ Run these commands from the relevant `client` or `server` directory.
 | Seed sample data | — | `npm run seed` |
 
 
+## Deployment
+
+CraftSync is deployed using Netlify.
+
+
