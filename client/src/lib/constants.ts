@@ -17,10 +17,7 @@ export const SORT_OPTIONS = [
 export type SortOption = (typeof SORT_OPTIONS)[number];
 export type SortOptionValue = SortOption['value'];
 
-export const DEMO_CREDENTIALS = {
-  email: import.meta.env.VITE_DEMO_EMAIL || 'admin@craftsync.dev',
-  password: import.meta.env.VITE_DEMO_PASSWORD || 'Admin@12345',
-};
+
 
 export const STORAGE_KEYS = {
   token: 'craftsync.token',

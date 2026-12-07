@@ -15,7 +15,7 @@ const envSchema = z.object({
   RATE_LIMIT_MAX: z.coerce.number().int().positive().default(300),
   AUTH_RATE_LIMIT_MAX: z.coerce.number().int().positive().default(20),
   DEMO_ADMIN_EMAIL: z.string().email().default('admin@craftsync.dev'),
-  DEMO_ADMIN_PASSWORD: z.string().min(8).default('Admin@12345'),
+  DEMO_ADMIN_PASSWORD: z.string().min(8),
 });
 
 const parsed = envSchema.safeParse(process.env);
