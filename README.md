@@ -157,7 +157,7 @@ npm ci
 | `RATE_LIMIT_MAX` | No | `300` | Maximum general API requests per window. |
 | `AUTH_RATE_LIMIT_MAX` | No | `20` | Maximum authentication requests per window. |
 | `DEMO_ADMIN_EMAIL` | No | `admin@craftsync.dev` | Email used when creating/updating the seeded demo administrator. |
-| `DEMO_ADMIN_PASSWORD` | No | `Admin@12345` | Password used for the seeded demo administrator; minimum 8 characters. |
+| `DEMO_ADMIN_PASSWORD` | No | Use the DEMO_ADMIN_PASSWORD configured in your environment. | Password used for the seeded demo administrator; minimum 8 characters. |
 
 The backend validates environment variables at startup and exits if required configuration is invalid. `CORS_ORIGIN` accepts multiple comma-separated origins.
 
@@ -168,7 +168,7 @@ The backend validates environment variables at startup and exits if required con
 | `VITE_API_URL` | No | `/api` (when empty) | Base URL used by the Axios API client. Leave empty to use the relative `/api` path and Vite proxy. |
 | `VITE_PROXY_TARGET` | No | `http://localhost:5000` | Backend target for Vite's `/api` development and preview proxy. |
 | `VITE_DEMO_EMAIL` | No | `admin@craftsync.dev` | Email populated by the frontend demo-login option. Keep it aligned with `DEMO_ADMIN_EMAIL`. |
-| `VITE_DEMO_PASSWORD` | No | `Admin@12345` | Password populated by the frontend demo-login option. Keep it aligned with `DEMO_ADMIN_PASSWORD`. |
+| `VITE_DEMO_PASSWORD` | No | Use the DEMO_ADMIN_PASSWORD configured in your environment. | Password populated by the frontend demo-login option. Keep it aligned with `DEMO_ADMIN_PASSWORD`. |
 
 Only variables prefixed with `VITE_` are exposed to frontend code. Do not put private keys, database credentials, or the server's JWT secret in the client environment file.
 
@@ -220,9 +220,8 @@ npm run seed
 The default demo credentials are:
 
 ```text
-Email:    admin@craftsync.dev
-Password: Admin@12345
-```
+Email: admin@craftsync.dev
+Password: Use the DEMO_ADMIN_PASSWORD configured in your environment.
 
 The frontend demo-login values come from `VITE_DEMO_EMAIL` and `VITE_DEMO_PASSWORD`. If you change the server's demo credentials, update the corresponding client values as well.
 
