@@ -16,7 +16,21 @@ const ensureDatabaseConnection = async (): Promise<void> => {
   }
 
   if (!connectionPromise) {
-    connectionPromise = connectDatabase(env.MONGO_URI).catch((error) => {
+    try {
+  const mongoUrl = new URL(env.MONGO_URI);
+
+  console.info('MongoDB diagnostic:', {
+    protocol: mongoUrl.protocol,
+    hostname: mongoUrl.hostname,
+    database: mongoUrl.pathname,
+    usernamePresent: Boolean(mongoUrl.username),
+    passwordPresent: Boolean(mongoUrl.password),
+  });
+} catch {
+  console.error('MongoDB diagnostic: Invalid connection URI');
+}
+
+connectionPromise = connectDatabase(env.MONGO_URI).catch((error) => {
       connectionPromise = null;
       throw error;
     });
