@@ -4,7 +4,6 @@ SyncCraft is a full-stack product inventory management application. It provides 
 
 ## Features
 
-
 - Register and log in with an email address and password.
 - Browse products in table or grid layouts.
 - Search products by name or SKU.
