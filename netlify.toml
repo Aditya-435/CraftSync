@@ -1,5 +1,6 @@
+
 [build]
-  command = "npm ci --prefix client && npm run build --prefix client && npm ci --prefix server"
+  command = "npm ci --include=dev --prefix client && npm run build --prefix client && npm ci --include=dev --prefix server"
   publish = "client/dist"
 
 [build.environment]
